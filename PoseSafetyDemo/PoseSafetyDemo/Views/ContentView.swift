@@ -7,41 +7,39 @@ struct ContentView: View {
     @State private var dangerTriggered = false
 
     var body: some View {
-        GeometryReader { geometry in
-            ZStack {
-                // Camera preview (full screen)
-                CameraPreviewView(session: cameraManager.captureSession)
+        ZStack {
+            // Full-screen layers (camera, skeleton, flash)
+            GeometryReader { geometry in
+                ZStack {
+                    CameraPreviewView(session: cameraManager.captureSession)
 
-                // Skeleton overlay
-                if let result = poseDetector.detectionResult {
-                    SkeletonOverlayView(
-                        joints: result.joints,
-                        angles: result.angles,
-                        viewSize: geometry.size,
-                        videoDimensions: cameraManager.videoDimensions
-                    )
-                }
-
-                // Danger flash overlay
-                DangerFlashView(isTriggered: dangerTriggered)
-
-                // UI overlay
-                VStack {
-                    // Risk badge at top
-                    RiskBadgeView(riskLevel: poseDetector.currentRiskLevel)
-                        .padding(.top, geometry.safeAreaInsets.top + 8)
-
-                    Spacer()
-
-                    // Angle panel at bottom
                     if let result = poseDetector.detectionResult {
-                        AnglePanelView(angles: result.angles)
-                            .padding(.bottom, geometry.safeAreaInsets.bottom + 8)
+                        SkeletonOverlayView(
+                            joints: result.joints,
+                            angles: result.angles,
+                            viewSize: geometry.size,
+                            videoDimensions: cameraManager.videoDimensions
+                        )
                     }
+
+                    DangerFlashView(isTriggered: dangerTriggered)
+                }
+            }
+            .ignoresSafeArea()
+
+            // UI overlay (respects safe area)
+            VStack {
+                RiskBadgeView(riskLevel: poseDetector.currentRiskLevel)
+                    .padding(.top, 8)
+
+                Spacer()
+
+                if let result = poseDetector.detectionResult {
+                    AnglePanelView(angles: result.angles)
+                        .padding(.bottom, 8)
                 }
             }
         }
-        .ignoresSafeArea()
         .onAppear {
             cameraManager.configure()
             cameraManager.onFrameCaptured = { [weak poseDetector] buffer in
