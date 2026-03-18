@@ -7,12 +7,16 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		45AC88B749CC1B530E9211EB /* HelmetOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A86283B10EAD91EF5442AD4F /* HelmetOverlayView.swift */; };
 		4FA623CD02B19D38B34AF1ED /* SkeletonOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A826DAE6F31486042A2DB381 /* SkeletonOverlayView.swift */; };
 		523F598C2E3196A5B397954E /* RiskBadgeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DBDE41C1592474CAB773ACB /* RiskBadgeView.swift */; };
 		53B731D13E245C6489EA9E11 /* RiskLevel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8864932D1EEFF49BC285DB9D /* RiskLevel.swift */; };
 		565B0423204D612021750AB0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7ECDAD873FC29F3997E83D76 /* Assets.xcassets */; };
 		56AA611BB10F825118EFB650 /* AngleSmoother.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44104A89AE8CB66394382D77 /* AngleSmoother.swift */; };
+		5BFDE4481814B08E280D151C /* HelmetDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C943EF07BC63B3F84250F09 /* HelmetDetector.swift */; };
+		6161AF974E44F8A8732BDB25 /* helmet.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = 66CF62C370B0BD84EC2ED80A /* helmet.mlpackage */; };
 		68155DC47F187F11E0D761D1 /* PoseSafetyDemoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F1352F8253F82676DC4D1E7 /* PoseSafetyDemoApp.swift */; };
+		6EFC43BAA522913C98C12888 /* HelmetDetection.swift in Sources */ = {isa = PBXBuildFile; fileRef = B712847F3FDCA859AC6E5CEC /* HelmetDetection.swift */; };
 		7DD7E86D3901A8F8D45DDF1D /* PoseAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7ECE393C409352523E4C5F67 /* PoseAnalyzer.swift */; };
 		8A3F58A21B6D03FD5F737FCC /* AnglePanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3B2CCA9A5A5793A61001F7F /* AnglePanelView.swift */; };
 		A3F5FCD8B888D9BBD85707B9 /* CoordinateConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C7158BD4AFEEE24810C7C59 /* CoordinateConverter.swift */; };
@@ -31,12 +35,16 @@
 		44104A89AE8CB66394382D77 /* AngleSmoother.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AngleSmoother.swift; sourceTree = "<group>"; };
 		5DBDE41C1592474CAB773ACB /* RiskBadgeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RiskBadgeView.swift; sourceTree = "<group>"; };
 		5F1352F8253F82676DC4D1E7 /* PoseSafetyDemoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PoseSafetyDemoApp.swift; sourceTree = "<group>"; };
+		66CF62C370B0BD84EC2ED80A /* helmet.mlpackage */ = {isa = PBXFileReference; lastKnownFileType = folder.mlpackage; path = helmet.mlpackage; sourceTree = "<group>"; };
 		7ECDAD873FC29F3997E83D76 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		7ECE393C409352523E4C5F67 /* PoseAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PoseAnalyzer.swift; sourceTree = "<group>"; };
 		8864932D1EEFF49BC285DB9D /* RiskLevel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RiskLevel.swift; sourceTree = "<group>"; };
+		8C943EF07BC63B3F84250F09 /* HelmetDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelmetDetector.swift; sourceTree = "<group>"; };
 		A3B2CCA9A5A5793A61001F7F /* AnglePanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnglePanelView.swift; sourceTree = "<group>"; };
 		A4C681660B89B0DFDEE31E9A /* PoseSafetyDemo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PoseSafetyDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A826DAE6F31486042A2DB381 /* SkeletonOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkeletonOverlayView.swift; sourceTree = "<group>"; };
+		A86283B10EAD91EF5442AD4F /* HelmetOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelmetOverlayView.swift; sourceTree = "<group>"; };
+		B712847F3FDCA859AC6E5CEC /* HelmetDetection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelmetDetection.swift; sourceTree = "<group>"; };
 		BF41C282F0740EE7DF78BA46 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		F7F96414305E7AD8626B399F /* CameraPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPreviewView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -46,6 +54,7 @@
 			isa = PBXGroup;
 			children = (
 				7ECDAD873FC29F3997E83D76 /* Assets.xcassets */,
+				66CF62C370B0BD84EC2ED80A /* helmet.mlpackage */,
 				5F1352F8253F82676DC4D1E7 /* PoseSafetyDemoApp.swift */,
 				C8C10840A5E1937FE7439756 /* Camera */,
 				B55FDAFF9AF91C1DE0E3FEC4 /* Models */,
@@ -67,6 +76,7 @@
 			isa = PBXGroup;
 			children = (
 				44104A89AE8CB66394382D77 /* AngleSmoother.swift */,
+				B712847F3FDCA859AC6E5CEC /* HelmetDetection.swift */,
 				7ECE393C409352523E4C5F67 /* PoseAnalyzer.swift */,
 				8864932D1EEFF49BC285DB9D /* RiskLevel.swift */,
 			);
@@ -93,6 +103,7 @@
 			isa = PBXGroup;
 			children = (
 				0D17A2D3FCC3EFDA9716FA13 /* CameraManager.swift */,
+				8C943EF07BC63B3F84250F09 /* HelmetDetector.swift */,
 				3B38F42512773D3B0555F487 /* PoseDetector.swift */,
 			);
 			path = Camera;
@@ -105,6 +116,7 @@
 				F7F96414305E7AD8626B399F /* CameraPreviewView.swift */,
 				BF41C282F0740EE7DF78BA46 /* ContentView.swift */,
 				1697DD21021EBBC873BBB505 /* DangerFlashView.swift */,
+				A86283B10EAD91EF5442AD4F /* HelmetOverlayView.swift */,
 				5DBDE41C1592474CAB773ACB /* RiskBadgeView.swift */,
 				A826DAE6F31486042A2DB381 /* SkeletonOverlayView.swift */,
 			);
@@ -182,12 +194,16 @@
 				FDB83DD25D494DB1A7DD03AD /* ContentView.swift in Sources */,
 				A3F5FCD8B888D9BBD85707B9 /* CoordinateConverter.swift in Sources */,
 				DB685FF1E87FD2B12A4D05F7 /* DangerFlashView.swift in Sources */,
+				6EFC43BAA522913C98C12888 /* HelmetDetection.swift in Sources */,
+				5BFDE4481814B08E280D151C /* HelmetDetector.swift in Sources */,
+				45AC88B749CC1B530E9211EB /* HelmetOverlayView.swift in Sources */,
 				7DD7E86D3901A8F8D45DDF1D /* PoseAnalyzer.swift in Sources */,
 				E3604244385D85BE002D2FE3 /* PoseDetector.swift in Sources */,
 				68155DC47F187F11E0D761D1 /* PoseSafetyDemoApp.swift in Sources */,
 				523F598C2E3196A5B397954E /* RiskBadgeView.swift in Sources */,
 				53B731D13E245C6489EA9E11 /* RiskLevel.swift in Sources */,
 				4FA623CD02B19D38B34AF1ED /* SkeletonOverlayView.swift in Sources */,
+				6161AF974E44F8A8732BDB25 /* helmet.mlpackage in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

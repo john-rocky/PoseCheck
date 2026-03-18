@@ -4,7 +4,7 @@ import UIKit
 enum RiskLevel: String, CaseIterable {
     case safe = "SAFE"
     case caution = "CAUTION"
-    case danger = "DANGER"
+    case danger = "POSE DANGER"
 
     var color: Color {
         switch self {

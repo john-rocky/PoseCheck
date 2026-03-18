@@ -15,6 +15,9 @@ build/
 .AppleDouble
 .LSOverride
 
+# CoreML models
+*.mlpackage/
+
 # Swift Package Manager
 .build/
 Packages/

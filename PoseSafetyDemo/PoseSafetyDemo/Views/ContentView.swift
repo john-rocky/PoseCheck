@@ -3,12 +3,13 @@ import SwiftUI
 struct ContentView: View {
     @StateObject private var cameraManager = CameraManager()
     @StateObject private var poseDetector = PoseDetector()
+    @StateObject private var helmetDetector = HelmetDetector()
 
     @State private var dangerTriggered = false
 
     var body: some View {
         ZStack {
-            // Full-screen layers (camera, skeleton, flash)
+            // Full-screen layers (camera, skeleton, helmet boxes, flash)
             GeometryReader { geometry in
                 ZStack {
                     CameraPreviewView(session: cameraManager.captureSession)
@@ -22,6 +23,14 @@ struct ContentView: View {
                         )
                     }
 
+                    if let helmetResult = helmetDetector.detectionResult {
+                        HelmetOverlayView(
+                            boxes: helmetResult.boxes,
+                            viewSize: geometry.size,
+                            videoDimensions: cameraManager.videoDimensions
+                        )
+                    }
+
                     DangerFlashView(isTriggered: dangerTriggered)
                 }
             }
@@ -29,26 +38,40 @@ struct ContentView: View {
 
             // UI overlay (respects safe area)
             VStack {
-                RiskBadgeView(riskLevel: poseDetector.currentRiskLevel)
-                    .padding(.top, 8)
+                RiskBadgeView(
+                    riskLevel: poseDetector.currentRiskLevel,
+                    helmetStatus: helmetDetector.currentStatus
+                )
+                .padding(.top, 8)
 
                 Spacer()
 
                 if let result = poseDetector.detectionResult {
-                    AnglePanelView(angles: result.angles)
-                        .padding(.bottom, 8)
+                    AnglePanelView(
+                        angles: result.angles,
+                        helmetStatus: helmetDetector.currentStatus
+                    )
+                    .padding(.bottom, 8)
                 }
             }
         }
         .onAppear {
             cameraManager.configure()
-            cameraManager.onFrameCaptured = { [weak poseDetector] buffer in
+            cameraManager.onFrameCaptured = { [weak poseDetector, weak helmetDetector] buffer in
                 poseDetector?.processFrame(buffer)
+                helmetDetector?.processFrame(buffer)
             }
         }
         .onChange(of: poseDetector.currentRiskLevel) { oldValue, newValue in
-            // Trigger danger flash only on transition to danger
             if newValue == .danger && oldValue != .danger {
+                dangerTriggered = true
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                    dangerTriggered = false
+                }
+            }
+        }
+        .onChange(of: helmetDetector.currentStatus) { oldValue, newValue in
+            if newValue == .notWearing && oldValue != .notWearing {
                 dangerTriggered = true
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
                     dangerTriggered = false

@@ -57,6 +57,22 @@ enum CoordinateConverter {
         return screen
     }
 
+    /// Convert Vision bounding box (bottom-left origin, 0-1) to screen coordinates
+    static func convertBBoxToScreen(bbox: CGRect, viewSize: CGSize, videoDimensions: CGSize) -> CGRect {
+        let bottomLeft = CGPoint(x: bbox.minX, y: bbox.minY)
+        let topRight = CGPoint(x: bbox.maxX, y: bbox.maxY)
+
+        let screenBL = convertToScreen(point: bottomLeft, viewSize: viewSize, videoDimensions: videoDimensions)
+        let screenTR = convertToScreen(point: topRight, viewSize: viewSize, videoDimensions: videoDimensions)
+
+        return CGRect(
+            x: min(screenBL.x, screenTR.x),
+            y: min(screenBL.y, screenTR.y),
+            width: abs(screenTR.x - screenBL.x),
+            height: abs(screenTR.y - screenBL.y)
+        )
+    }
+
     /// Get the best (midpoint or available) screen position for a joint pair
     static func bestScreenPoint(right: String, left: String, from screenPositions: [String: CGPoint]) -> CGPoint? {
         if let r = screenPositions[right], let l = screenPositions[left] {
