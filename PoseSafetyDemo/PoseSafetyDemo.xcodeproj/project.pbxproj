@@ -25,6 +25,7 @@
 		E3604244385D85BE002D2FE3 /* PoseDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B38F42512773D3B0555F487 /* PoseDetector.swift */; };
 		FDB83DD25D494DB1A7DD03AD /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF41C282F0740EE7DF78BA46 /* ContentView.swift */; };
 		FF87C3CB263D4E2D554A0989 /* CameraPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7F96414305E7AD8626B399F /* CameraPreviewView.swift */; };
+		AB12CD3456789EF0ABCDEF01 /* AlertSoundManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB12CD3456789EF0ABCDEF02 /* AlertSoundManager.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -47,6 +48,7 @@
 		B712847F3FDCA859AC6E5CEC /* HelmetDetection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelmetDetection.swift; sourceTree = "<group>"; };
 		BF41C282F0740EE7DF78BA46 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		F7F96414305E7AD8626B399F /* CameraPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPreviewView.swift; sourceTree = "<group>"; };
+		AB12CD3456789EF0ABCDEF02 /* AlertSoundManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertSoundManager.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -86,6 +88,7 @@
 		BB172F5B7CBE8367A22CAE98 /* Utilities */ = {
 			isa = PBXGroup;
 			children = (
+				AB12CD3456789EF0ABCDEF02 /* AlertSoundManager.swift */,
 				3C7158BD4AFEEE24810C7C59 /* CoordinateConverter.swift */,
 			);
 			path = Utilities;
@@ -187,6 +190,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AB12CD3456789EF0ABCDEF01 /* AlertSoundManager.swift in Sources */,
 				8A3F58A21B6D03FD5F737FCC /* AnglePanelView.swift in Sources */,
 				56AA611BB10F825118EFB650 /* AngleSmoother.swift in Sources */,
 				C8E3CD966DBEC7D90A7D1C86 /* CameraManager.swift in Sources */,
