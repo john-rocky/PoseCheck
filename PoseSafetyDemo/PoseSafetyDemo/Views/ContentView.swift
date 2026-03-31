@@ -69,6 +69,7 @@ struct ContentView: View {
                     dangerTriggered = false
                 }
             }
+            updateAlertSound()
         }
         .onChange(of: helmetDetector.currentStatus) { oldValue, newValue in
             if newValue == .notWearing && oldValue != .notWearing {
@@ -77,6 +78,10 @@ struct ContentView: View {
                     dangerTriggered = false
                 }
             }
+            updateAlertSound()
+        }
+        .onDisappear {
+            AlertSoundManager.shared.stop()
         }
         .alert("カメラへのアクセス", isPresented: $cameraManager.permissionDenied) {
             Button("設定を開く") {
@@ -87,6 +92,16 @@ struct ContentView: View {
             Button("キャンセル", role: .cancel) {}
         } message: {
             Text("姿勢判定にはカメラへのアクセスが必要です。設定からカメラの使用を許可してください。")
+        }
+    }
+
+    private func updateAlertSound() {
+        let shouldAlert = poseDetector.currentRiskLevel == .danger
+            || helmetDetector.currentStatus == .notWearing
+        if shouldAlert {
+            AlertSoundManager.shared.start()
+        } else {
+            AlertSoundManager.shared.stop()
         }
     }
 }
